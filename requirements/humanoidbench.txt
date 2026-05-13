@@ -1,0 +1,10 @@
+-r base.txt
+gymnax==0.0.8
+brax==0.9.4
+mujoco-mjx==3.1.6
+jax[cuda12]==0.4.28
+flax==0.8.5
+optax==0.2.2
+distrax==0.1.5
+tf_keras==2.16.0
+ml_collections==0.1.1

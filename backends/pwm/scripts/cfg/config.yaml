@@ -1,0 +1,25 @@
+defaults:
+  - _self_
+  - env: dflex_ant
+  - alg: pwm
+
+general:
+  train: True
+  logdir: logs
+  render: False # rendering is computationally expensive
+  device: cuda:0
+  run_wandb: true
+  seed: 1
+  checkpoint: # model checkpoint to lead
+  checkpoint_with_buffer: False # whether to load buffer too
+  eval_runs: 12 # number of env evals to do at end of training
+  pretrain: /media/levi/Singe4linux/data/ep_data_AntEnv.pt
+# if provided, will pretrain model on this data before running environment
+  pretrain_steps: 100000 # how many gradient steps to pretrain for
+
+wandb:
+  notes: "Run PWM"
+  project: same_weight
+  entity:
+  group: 
+ 

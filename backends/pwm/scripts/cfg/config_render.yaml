@@ -1,0 +1,40 @@
+defaults:
+  - _self_
+  - env: dflex_ant
+  - alg: pwm
+
+general:
+  train: False  # 只进行评估，不训练
+  logdir: logs_render
+  render: True  # 启用渲染
+  device: cuda:0
+  run_wandb: false  # 关闭wandb记录
+  seed: 1
+  checkpoint: # 在这里指定你的模型checkpoint路径
+  checkpoint_with_buffer: False
+  eval_runs: 5  # 减少评估回合数以减小文件大小
+  pretrain: 
+  pretrain_steps: 50000
+
+# 覆盖环境配置，使用单环境进行渲染
+env:
+  config:
+    _target_: dflex.envs.AntEnv
+    render: ${general.render}
+    device: ${general.device}
+    num_envs: 1  # 单环境，便于查看
+    stochastic_init: True
+    no_grad: False
+    episode_length: 200  # 减少episode长度以减小文件大小
+    MM_caching_frequency: 16
+    early_termination: True
+    termination_height: 0.27
+    action_penalty: 0.0
+    joint_vel_obs_scaling: 0.1
+    up_rew_scale: 0.1
+
+wandb:
+  notes: "Render evaluation"
+  project: pwm
+  entity: OA-MBRL
+  group: render 
