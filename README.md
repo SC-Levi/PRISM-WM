@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Paper](https://img.shields.io/badge/arXiv-2512.08411-b31b1b.svg)](https://arxiv.org/abs/2512.08411)
 
-**Prismatic World Model: Learning Compositional Dynamics for Planning in Hybrid Systems**
+Official implementation of **"Prismatic World Model: Learning Compositional Dynamics for Planning in Hybrid Systems"**
 
 [[中文说明](README_CN.md)] [[Paper](https://arxiv.org/abs/2512.08411)]
 
